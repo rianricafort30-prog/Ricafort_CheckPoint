@@ -1,42 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+1. Which of your files are Client Components, and why?
+A file is a Client Component when it uses the "use client" directive at the top.
 
-## Lab 1 answers
+In a typical project, the following files are Client Components:
 
-1. In Next.js 16, `params` is a promise, so we await it before reading values such as a route slug.
-2. `loading.tsx` appears while a route segment is loading. `error.tsx` appears when rendering that segment throws an error.
-3. `error.tsx` must start with `"use client"` because Next.js error boundaries need client-side behavior, including the retry button.
+Search component – because it uses React state (useState) to store the search input and update the displayed results as the user types.
 
-## Getting Started
+Interactive components – because they handle user events such as clicking buttons, submitting forms, or changing input values.
 
-First, run the development server:
+They need to be Client Components because these features require browser-side interactivity.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. Why is your /projects page not a Client Component?
+The /projects page does not need to be a Client Component because its main responsibility is to fetch and display project data.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+As a Server Component, it can:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Fetch data directly from the database or API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Keep sensitive server-side logic away from the browser.
 
-## Learn More
+Reduce the amount of JavaScript sent to the client.
 
-To learn more about Next.js, take a look at the following resources:
+Pass the fetched project list to a Client Component as props.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This makes the page more efficient while allowing interactive features to work through separate Client Components.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. How does the list get from the server page to the search box?
+The list is passed from the Server Component to the Client Component using props.
 
-## Deploy on Vercel
+The process works like this:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The /projects page fetches the list of projects on the server.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+It passes the list to the Search component through a prop.
+
+The Search component receives the list.
+
+The Search component uses that list to filter projects based on what the user types.
