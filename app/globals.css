@@ -162,6 +162,30 @@ body {
   margin: 0;
 }
 
+.project-search-label {
+  display: block;
+  margin: 24px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.project-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #c9cdd4;
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.project-search:focus {
+  border-color: var(--primary);
+  outline: 2px solid #d9e2f5;
+  outline-offset: 1px;
+}
+
 .projects-heading {
   width: min(720px, calc(100% - 40px));
   margin: 0 auto;

@@ -1,38 +1,7 @@
-1. Which of your files are Client Components, and why?
-A file is a Client Component when it uses the "use client" directive at the top.
+# Ricafort CheckPoint
 
-In a typical project, the following files are Client Components:
+1. The Client Components are [favorite-button.tsx](app/projects/[slug]/favorite-button.tsx), [project-search.tsx](app/projects/project-search.tsx), and [error.tsx](app/projects/error.tsx). They use client-side state or browser event handlers, and the error component needs interactivity for its retry button.
 
-Search component – because it uses React state (useState) to store the search input and update the displayed results as the user types.
+2. The `/projects` page is a Server Component because it only reads the project data and passes it to a small interactive search component. Keeping the page on the server avoids unnecessary browser JavaScript and is not required to include `"use client"`.
 
-Interactive components – because they handle user events such as clicking buttons, submitting forms, or changing input values.
-
-They need to be Client Components because these features require browser-side interactivity.
-
-2. Why is your /projects page not a Client Component?
-The /projects page does not need to be a Client Component because its main responsibility is to fetch and display project data.
-
-As a Server Component, it can:
-
-Fetch data directly from the database or API.
-
-Keep sensitive server-side logic away from the browser.
-
-Reduce the amount of JavaScript sent to the client.
-
-Pass the fetched project list to a Client Component as props.
-
-This makes the page more efficient while allowing interactive features to work through separate Client Components.
-
-3. How does the list get from the server page to the search box?
-The list is passed from the Server Component to the Client Component using props.
-
-The process works like this:
-
-The /projects page fetches the list of projects on the server.
-
-It passes the list to the Search component through a prop.
-
-The Search component receives the list.
-
-The Search component uses that list to filter projects based on what the user types.
+3. The server [projects page](app/projects/page.tsx) imports the project data and passes the plain `projects` array to `ProjectSearch` as a prop. The client component filters that data locally as the search text changes.
